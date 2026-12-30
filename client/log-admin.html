@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log API - PetCare Adopt</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <!-- PENJELASAN: Bagian atas halaman -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="dashboard-admin.html" class="logo">PetCare Adopt</a>
+            <!-- PENJELASAN: Menu navigasi -->
+            <nav id="menu-navigasi"><a href="dashboard-admin.html">Kembali ke Dashboard</a></nav>
+        </div>
+    </header>
+
+    <!-- PENJELASAN: Isi utama halaman -->
+    <main class="container dashboard-container">
+        <!-- PENJELASAN: Bagian: Log API -->
+        <section class="dashboard-card">
+            <h1>Log API</h1>
+
+            <!-- PENJELASAN: Form "form-filter" untuk input pengguna -->
+            <form id="form-filter" class="filter-log">
+                <input class="form-control" id="f-status" type="number" placeholder="Status, misalnya 403">
+                <input class="form-control" id="f-username" placeholder="Username">
+                <button type="submit" class="btn-secondary">Terapkan</button>
+            </form>
+
+            <p id="info-log" aria-live="polite">Memuat...</p>
+
+            <div class="table-container">
+                <!-- PENJELASAN: Tabel data. Barisnya diisi oleh JavaScript -->
+                <table>
+                    <thead>
+                        <tr><th>Waktu</th><th>Method</th><th>Path</th><th>Status</th><th>IP</th><th>Username</th><th>Durasi (ms)</th></tr>
+                    </thead>
+                    <tbody id="isi-log"></tbody>
+                </table>
+            </div>
+
+            <div class="filter-log">
+                <button type="button" id="sebelumnya" class="btn-secondary">Sebelumnya</button>
+                <button type="button" id="berikutnya" class="btn-secondary">Berikutnya</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- PENJELASAN: Memuat JavaScript js/config.js -->
+    <script src="js/config.js"></script>
+    <!-- PENJELASAN: Memuat JavaScript js/log.js -->
+    <script src="js/log.js"></script>
+</body>
+</html>

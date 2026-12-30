@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur karakter agar mendukung teks bahasa Indonesia. -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat halaman responsif pada HP, tablet, dan komputer. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pilih Hewan - PetCare Adopt</title>
+
+    <!-- Menghubungkan halaman dengan CSS utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- Class adopter-only-page digunakan hewan.js untuk membatasi akses halaman. -->
+<body class="adopter-only-page">
+
+    <!-- Navigasi hanya berisi menu yang diperlukan adopter. -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <!-- Logo mengarah ke dashboard adopter. -->
+            <a href="dashboard-adopter.html" class="logo">
+                PetCare Adopt
+            </a>
+
+            <!-- PENJELASAN: Menu navigasi -->
+            <nav id="menu-navigasi">
+                <a href="dashboard-adopter.html">Dashboard</a>
+                <a href="daftar-hewan-adopter.html" class="active">Pilih Hewan</a>
+                <a href="dashboard-adopter.html">Riwayat Adopsi</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- PENJELASAN: Isi utama halaman -->
+    <main class="container halaman-daftar-adopter">
+
+        <!-- Judul dan penjelasan halaman. -->
+        <section class="judul-daftar-adopter">
+            <span class="label-halaman">ADOPSI HEWAN</span>
+
+            <h1>Temukan Sahabat Terbaikmu</h1>
+
+            <p>
+                Pilih hewan yang ingin kamu adopsi.
+                Baca informasi setiap hewan sebelum mengirim pengajuan.
+            </p>
+        </section>
+
+        <!-- Area pencarian dan filter hewan. -->
+        <section class="filter-daftar-adopter">
+
+            <div class="form-group">
+                <label for="cari-hewan">Cari nama atau jenis hewan</label>
+
+                <!-- ID ini digunakan hewan.js untuk menjalankan pencarian. -->
+                <input
+                    type="search"
+                    id="cari-hewan"
+                    class="form-control"
+                    placeholder="Contoh: Luna, kucing, anjing..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="filter-hewan">Filter status hewan</label>
+
+                <!-- ID ini digunakan hewan.js untuk menyaring daftar hewan. -->
+                <select id="filter-hewan" class="form-control">
+                    <option value="semua">Semua Hewan</option>
+                    <option value="tersedia" selected>Hanya Tersedia</option>
+                    <option value="diadopsi">Sudah Diadopsi</option>
+                </select>
+            </div>
+
+        </section>
+
+        <!-- Pesan ketika data sedang dimuat atau terjadi kesalahan. -->
+        <div
+            id="pesan-daftar-hewan"
+            class="pesan-daftar-hewan"
+            role="status"
+            aria-live="polite"
+        >
+            Memuat daftar hewan...
+        </div>
+
+        <!-- Kartu hewan dari REST API akan ditampilkan di bagian ini. -->
+        <section
+            id="daftar-hewan-container"
+            class="animal-grid daftar-hewan-adopter-grid"
+        >
+        </section>
+
+        <!-- Tombol kembali ke dashboard adopter. -->
+        <div class="aksi-kembali-adopter">
+            <a href="dashboard-adopter.html" class="btn-secondary">
+                Kembali ke Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Memuat konfigurasi API dan fungsi autentikasi. -->
+    <script src="js/config.js"></script>
+
+    <!-- Memuat fungsi mengambil, mencari, dan menampilkan data hewan. -->
+    <script src="js/hewan.js"></script>
+
+</body>
+</html>

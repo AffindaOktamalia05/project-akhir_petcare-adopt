@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter agar mendukung bahasa Indonesia. -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat halaman responsif di HP, tablet, dan komputer. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Hewan - PetCare Adopt</title>
+
+    <!-- Menghubungkan halaman dengan CSS utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="detail-hewan-page">
+
+    <!-- =================================================
+         1. NAVIGASI
+    ================================================== -->
+
+    <!-- PENJELASAN: Bagian atas halaman -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <!-- Logo kembali ke halaman beranda. -->
+            <a href="index.html" class="logo">
+                PetCare Adopt
+            </a>
+
+            <!-- Menu navigasi berubah sesuai role pengguna. -->
+            <nav id="menu-navigasi">
+
+                <a href="index.html">Beranda</a>
+
+                <a href="index.html#tentang">Tentang</a>
+
+                <!-- Tempat tautan dashboard berdasarkan role. -->
+                <span id="menu-dashboard"></span>
+
+                <!-- Menu login dan registrasi untuk pengunjung. -->
+                <a href="login.html" id="menu-login">
+                    Login
+                </a>
+
+                <a href="register.html" id="menu-register">
+                    Daftar
+                </a>
+
+                <!-- Tombol logout hanya untuk pengguna yang login. -->
+                <button
+                    type="button"
+                    id="tombol-logout"
+                    class="btn-secondary"
+                    hidden
+                >
+                    Keluar
+                </button>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- =================================================
+         2. KONTEN DETAIL HEWAN
+    ================================================== -->
+
+    <!-- PENJELASAN: Isi utama halaman -->
+    <main class="container dashboard">
+
+        <!-- PENJELASAN: Bagian: Detail Hewan -->
+        <section class="dashboard-header">
+
+            <span class="tagline">Kenali Sahabat Barumu</span>
+
+            <h1>Detail Hewan</h1>
+
+            <p>
+                Pelajari informasi mengenai hewan sebelum
+                memutuskan untuk mengajukan proses adopsi.
+            </p>
+
+        </section>
+
+
+        <!-- Tempat JavaScript menampilkan detail hewan dari API. -->
+        <section class="dashboard-section">
+
+            <div id="detail-hewan" aria-live="polite">
+
+                <p class="loading-message">
+                    Memuat informasi hewan...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             3. TOMBOL KEMBALI
+        ================================================== -->
+
+        <!-- PENJELASAN: Bagian -->
+        <section class="dashboard-section">
+
+            <!--
+                Tautan akan diubah melalui JavaScript:
+                - Pengunjung: kembali ke daftar hewan beranda.
+                - Adopter: kembali ke daftar hewan khusus adopter.
+                - Admin/petugas: kembali ke dashboard pengelola.
+            -->
+            <a
+                href="index.html#daftar-hewan"
+                id="tombol-kembali-hewan"
+                class="btn-secondary"
+            >
+                ← Kembali ke Daftar Hewan
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================================
+         4. FOOTER
+    ================================================== -->
+
+    <!-- PENJELASAN: Bagian bawah halaman -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <h3>PetCare Adopt</h3>
+
+                <p>
+                    Platform informasi dan pengajuan adopsi hewan.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 PetCare Adopt.
+                Semua hak dilindungi.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- =================================================
+         5. JAVASCRIPT
+    ================================================== -->
+
+    <!-- Memuat konfigurasi API dan autentikasi terlebih dahulu. -->
+    <script src="js/config.js"></script>
+
+    <!-- Memuat fungsi daftar dan detail hewan. -->
+    <script src="js/hewan.js"></script>
+
+
+    <script>
+
+        /* =================================================
+           MENGATUR NAVIGASI BERDASARKAN ROLE
+        ================================================== */
+
+        function aturNavigasiDetail() {
+
+            // Mengambil data token dan pengguna yang sedang login.
+            const token = getToken();
+            const pengguna = getUser();
+
+            const menuDashboard =
+                document.getElementById("menu-dashboard");
+
+            const menuLogin =
+                document.getElementById("menu-login");
+
+            const menuRegister =
+                document.getElementById("menu-register");
+
+            const tombolLogout =
+                document.getElementById("tombol-logout");
+
+            const tombolKembali =
+                document.getElementById("tombol-kembali-hewan");
+
+            // Memeriksa apakah pengguna benar-benar sudah login.
+            const sudahLogin = Boolean(token && pengguna);
+
+            // Pengunjung yang belum login.
+            if (!sudahLogin) {
+
+                menuLogin.hidden = false;
+                menuRegister.hidden = false;
+                tombolLogout.hidden = true;
+
+                menuDashboard.innerHTML = "";
+
+                tombolKembali.href = "index.html#daftar-hewan";
+
+                return;
+            }
+
+            // Mengubah role menjadi huruf kecil agar konsisten.
+            const role = String(pengguna.role || "").toLowerCase();
+
+            // Pengguna yang sudah login tidak perlu melihat login/daftar.
+            menuLogin.hidden = true;
+            menuRegister.hidden = true;
+            tombolLogout.hidden = false;
+
+            // Admin dan petugas.
+            if (role === "admin" || role === "petugas") {
+
+                menuDashboard.innerHTML = `
+                    <a href="dashboard-admin.html">
+                        Dashboard Pengelola
+                    </a>
+                `;
+
+                tombolKembali.href = "dashboard-admin.html";
+
+            }
+
+            // Adopter.
+            else if (role === "adopter") {
+
+                menuDashboard.innerHTML = `
+                    <a href="dashboard-adopter.html">
+                        Dashboard Adopter
+                    </a>
+                `;
+
+                // Adopter kembali ke daftar hewan khusus adopter.
+                tombolKembali.href = "daftar-hewan-adopter.html";
+
+            }
+
+            // Role yang tidak dikenali.
+            else {
+
+                menuDashboard.innerHTML = "";
+
+                tombolKembali.href = "index.html#daftar-hewan";
+            }
+        }
+
+
+        /* =================================================
+           PROSES LOGOUT
+        ================================================== */
+
+        function aktifkanLogoutDetail() {
+
+            const tombolLogout =
+                document.getElementById("tombol-logout");
+
+            if (!tombolLogout) {
+                return;
+            }
+
+            tombolLogout.addEventListener("click", function() {
+
+                // Menggunakan fungsi logout dari config.js.
+                if (typeof logout === "function") {
+                    logout();
+                } else {
+                    console.error(
+                        "Fungsi logout tidak ditemukan di config.js."
+                    );
+                }
+
+            });
+        }
+
+
+        /* =================================================
+           MENJALANKAN PENGATURAN SAAT HALAMAN DIBUKA
+        ================================================== */
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // Menyesuaikan navigasi dan tombol kembali.
+            aturNavigasiDetail();
+
+            // Mengaktifkan tombol keluar.
+            aktifkanLogoutDetail();
+
+        });
+
+    </script>
+
+</body>
+</html>

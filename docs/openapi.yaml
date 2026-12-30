@@ -1,0 +1,1731 @@
+openapi: 3.0.3
+info:
+  title: PetCare Adopt API
+  version: 1.1.0
+  description: 'REST API adopsi hewan.
+
+
+    Role: admin, petugas, adopter. Matriks akses lengkap ada di README.
+
+
+    | Fitur | Admin | Petugas | Adopter |
+
+    |---|---|---|---|
+
+    | Kelola hewan | Ya | Ya | Tidak |
+
+    | Kelola kategori, user, log | Ya | Tidak | Tidak |
+
+    | Buat dan ubah pengajuan | Tidak | Tidak | Milik sendiri |
+
+    | Proses pengajuan | Ya | Ya | Tidak |'
+servers:
+- url: ../server/index.php
+  description: Relatif dari folder docs
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Akses ditolak.
+security:
+- bearerAuth: []
+paths:
+  /:
+    get:
+      summary: Status API
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                app: PetCare Adopt API
+                status: aktif
+      security: []
+  /auth/register:
+    post:
+      summary: Registrasi adopter
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Registrasi berhasil. Silakan login.
+                user_id: 4
+        '400':
+          description: Body bukan JSON yang valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Body bukan JSON yang valid.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama:
+                  type: string
+                  example: Budi
+                username:
+                  type: string
+                  example: budi01
+                email:
+                  type: string
+                  example: budi@mail.com
+                password:
+                  type: string
+                  example: rahasia123
+              required:
+              - nama
+              - username
+              - email
+              - password
+            example:
+              nama: Budi
+              username: budi01
+              email: budi@mail.com
+              password: rahasia123
+  /auth/login:
+    post:
+      summary: Login, menghasilkan JWT
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Login berhasil.
+                token: eyJ...
+                token_type: Bearer
+                expires_in: 3600
+                user:
+                  id: 1
+                  username: admin1
+                  role: admin
+        '400':
+          description: Body bukan JSON yang valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Body bukan JSON yang valid.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+        '429':
+          description: Terlalu banyak percobaan login
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Terlalu banyak percobaan login.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: admin1
+                password:
+                  type: string
+                  example: Admin12345
+              required:
+              - username
+              - password
+            example:
+              username: admin1
+              password: Admin12345
+  /auth/me:
+    get:
+      summary: Profil akun aktif
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                user:
+                  id: 1
+                  username: admin1
+                  role: admin
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+  /auth/logout:
+    post:
+      summary: Cabut token aktif
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Logout berhasil. Token telah dicabut.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+  /users:
+    get:
+      summary: Daftar pengguna (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                - id: 1
+                  username: admin1
+                  role: admin
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+  /users/{id}/role:
+    patch:
+      summary: Ubah role (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Role pengguna berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  example: petugas
+              required:
+              - role
+            example:
+              role: petugas
+  /kategori:
+    get:
+      summary: Daftar kategori
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                - id: 1
+                  nama_kategori: Anjing
+      security: []
+    post:
+      summary: Tambah kategori (admin)
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Kategori berhasil ditambahkan.
+                id: 5
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama_kategori:
+                  type: string
+                  example: Burung
+                deskripsi:
+                  type: string
+                  example: Kategori burung
+              required:
+              - nama_kategori
+            example:
+              nama_kategori: Burung
+              deskripsi: Kategori burung
+  /kategori/{id}:
+    put:
+      summary: Ubah kategori (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Kategori berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama_kategori:
+                  type: string
+                  example: Burung
+                deskripsi:
+                  type: string
+                  example: Kategori burung
+              required:
+              - nama_kategori
+            example:
+              nama_kategori: Burung
+              deskripsi: Kategori burung
+    patch:
+      summary: Ubah kategori (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Kategori berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama_kategori:
+                  type: string
+                  example: Burung
+                deskripsi:
+                  type: string
+                  example: Kategori burung
+              required:
+              - nama_kategori
+            example:
+              nama_kategori: Burung
+              deskripsi: Kategori burung
+    delete:
+      summary: Hapus kategori (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Kategori berhasil dihapus.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+  /hewan:
+    get:
+      summary: Daftar hewan
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                - id: 1
+                  kategori_id: 2
+                  nama: Milo
+                  jenis: Kucing
+                  ras: Domestik
+                  umur: 2
+                  jenis_kelamin: jantan
+                  status: tersedia
+                  nama_kategori: Kucing
+                  foto: null
+                pagination:
+                  page: 1
+                  limit: 10
+                  jumlah_data: 1
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      security: []
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Maksimal 100
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Cari nama, jenis, ras
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - nama
+          - umur
+          - created_at
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - asc
+          - desc
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - tersedia
+          - diadopsi
+    post:
+      summary: Tambah hewan (admin, petugas)
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Hewan berhasil ditambahkan.
+                id: 4
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama:
+                  type: string
+                  example: Milo
+                jenis:
+                  type: string
+                  example: Kucing
+                ras:
+                  type: string
+                  example: Domestik
+                umur:
+                  type: integer
+                  example: 2
+                kategori_id:
+                  type: integer
+                  example: 2
+                jenis_kelamin:
+                  type: string
+                  example: jantan
+                deskripsi:
+                  type: string
+                  example: Ramah
+              required:
+              - nama
+              - jenis
+            example:
+              nama: Milo
+              jenis: Kucing
+              ras: Domestik
+              umur: 2
+              kategori_id: 2
+              jenis_kelamin: jantan
+              deskripsi: Ramah
+  /hewan/{id}:
+    get:
+      summary: Detail hewan
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                  id: 1
+                  kategori_id: 2
+                  nama: Milo
+                  jenis: Kucing
+                  ras: Domestik
+                  umur: 2
+                  jenis_kelamin: jantan
+                  status: tersedia
+                  nama_kategori: Kucing
+                  foto: null
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+      security: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+    put:
+      summary: Ubah hewan (admin, petugas). Hanya field yang dikirim yang diubah
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Data hewan berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama:
+                  type: string
+                  example: Milo
+                jenis:
+                  type: string
+                  example: Kucing
+                ras:
+                  type: string
+                  example: Domestik
+                umur:
+                  type: integer
+                  example: 2
+                kategori_id:
+                  type: integer
+                  example: 2
+                jenis_kelamin:
+                  type: string
+                  example: jantan
+                deskripsi:
+                  type: string
+                  example: Ramah
+                status:
+                  type: string
+                  example: tersedia
+            example:
+              umur: 3
+    patch:
+      summary: Ubah hewan (admin, petugas). Hanya field yang dikirim yang diubah
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Data hewan berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama:
+                  type: string
+                  example: Milo
+                jenis:
+                  type: string
+                  example: Kucing
+                ras:
+                  type: string
+                  example: Domestik
+                umur:
+                  type: integer
+                  example: 2
+                kategori_id:
+                  type: integer
+                  example: 2
+                jenis_kelamin:
+                  type: string
+                  example: jantan
+                deskripsi:
+                  type: string
+                  example: Ramah
+                status:
+                  type: string
+                  example: tersedia
+            example:
+              umur: 3
+    delete:
+      summary: Hapus hewan (admin, petugas)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Data hewan berhasil dihapus.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+  /hewan/{id}/foto:
+    post:
+      summary: Upload foto JPG, PNG, WEBP maks 2 MB (admin, petugas)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Foto hewan berhasil diunggah.
+                foto: hewan_1_abc.jpg
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - foto
+              properties:
+                foto:
+                  type: string
+                  format: binary
+  /pengajuan-adopsi:
+    get:
+      summary: Daftar pengajuan (adopter hanya miliknya)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                - id: 1
+                  user_id: 3
+                  hewan_id: 1
+                  alamat: Semarang
+                  alasan: Siap merawat
+                  status: menunggu
+                  nama_hewan: Milo
+                pagination:
+                  page: 1
+                  limit: 10
+                  total: 1
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Maksimal 100
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Cari nama hewan, adopter, alasan
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - id
+          - status
+          - created_at
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - asc
+          - desc
+    post:
+      summary: Buat pengajuan (adopter)
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Pengajuan adopsi berhasil dikirim.
+                id: 1
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                hewan_id:
+                  type: integer
+                  example: 1
+                alamat:
+                  type: string
+                  example: Semarang
+                alasan:
+                  type: string
+                  example: Siap merawat
+              required:
+              - hewan_id
+              - alamat
+              - alasan
+            example:
+              hewan_id: 1
+              alamat: Semarang
+              alasan: Siap merawat
+  /pengajuan-adopsi/{id}:
+    get:
+      summary: Detail pengajuan
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                  id: 1
+                  user_id: 3
+                  hewan_id: 1
+                  alamat: Semarang
+                  alasan: Siap merawat
+                  status: menunggu
+                  nama_hewan: Milo
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+    put:
+      summary: Ubah pengajuan milik sendiri yang masih menunggu
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Pengajuan berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                alamat:
+                  type: string
+                  example: Solo
+                alasan:
+                  type: string
+                  example: Punya halaman luas
+              required:
+              - alamat
+              - alasan
+            example:
+              alamat: Solo
+              alasan: Punya halaman luas
+    delete:
+      summary: Hapus pengajuan menunggu (pemilik, admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Pengajuan berhasil dihapus.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+  /pengajuan-adopsi/{id}/status:
+    patch:
+      summary: Proses pengajuan (admin, petugas)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                message: Status pengajuan berhasil diperbarui.
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Data tidak ditemukan.
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Konflik data.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: diproses
+                catatan_petugas:
+                  type: string
+                  example: Verifikasi rumah
+              required:
+              - status
+            example:
+              status: diproses
+              catatan_petugas: Verifikasi rumah
+  /logs:
+    get:
+      summary: Log API (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                - id: 1
+                  method: GET
+                  path: /users
+                  status_code: 403
+                  username: adopter1
+                  durasi_ms: 3
+                pagination:
+                  page: 1
+                  limit: 10
+                  total: 1
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Token tidak ada, rusak, atau kedaluwarsa.
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Akses ditolak.
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Validasi gagal.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Maksimal 100
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: username
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/dog/breeds:
+    get:
+      summary: 'Daftar ras anjing (sumber: Dog CEO API)'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                source: Dog CEO API
+                cadangan: false
+                data:
+                  message:
+                    beagle: []
+        '503':
+          description: Layanan eksternal tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Layanan eksternal tidak tersedia.
+      security: []
+  /api/dog/images/{breed}:
+    get:
+      summary: 'Foto acak per ras (sumber: Dog CEO API)'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                source: Dog CEO API
+                cadangan: false
+                data:
+                  message: https://images.dog.ceo/...jpg
+        '503':
+          description: Layanan eksternal tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Layanan eksternal tidak tersedia.
+      security: []
+      parameters:
+      - name: breed
+        in: path
+        required: true
+        schema:
+          type: string
+        example: beagle
+  /api/wilayah/provinsi:
+    get:
+      summary: 'Daftar provinsi (sumber: Emsifa)'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                source: Emsifa
+                cadangan: false
+                data:
+                - id: '33'
+                  name: JAWA TENGAH
+        '503':
+          description: Layanan eksternal tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Layanan eksternal tidak tersedia.
+      security: []
+  /api/wilayah/kabupaten/{provinceId}:
+    get:
+      summary: 'Kabupaten/kota (sumber: Emsifa)'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                source: Emsifa
+                cadangan: false
+                data:
+                - id: '3374'
+                  name: KOTA SEMARANG
+        '503':
+          description: Layanan eksternal tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Layanan eksternal tidak tersedia.
+      security: []
+      parameters:
+      - name: provinceId
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 33
+  /api/wilayah/kecamatan/{regencyId}:
+    get:
+      summary: 'Kecamatan (sumber: Emsifa)'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                source: Emsifa
+                cadangan: false
+                data:
+                - id: '3374010'
+                  name: MIJEN
+        '503':
+          description: Layanan eksternal tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Layanan eksternal tidak tersedia.
+      security: []
+      parameters:
+      - name: regencyId
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 3374
+  /api/wilayah/desa/{districtId}:
+    get:
+      summary: 'Desa/kelurahan (sumber: Emsifa)'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                source: Emsifa
+                cadangan: false
+                data:
+                - id: '3374010001'
+                  name: CANGKIRAN
+        '503':
+          description: Layanan eksternal tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Layanan eksternal tidak tersedia.
+      security: []
+      parameters:
+      - name: districtId
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 3374010

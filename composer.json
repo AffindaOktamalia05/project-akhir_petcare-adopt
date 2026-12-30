@@ -1,0 +1,13 @@
+{
+  "name": "petcare/adopt",
+  "description": "REST API sistem informasi adopsi hewan",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-curl": "*",
+    "firebase/php-jwt": "^7.0"
+  },
+  "autoload": {
+    "files": []
+  }
+}

@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur karakter agar mendukung teks Bahasa Indonesia. -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan menyesuaikan ukuran HP, tablet, dan komputer. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul halaman yang muncul pada tab browser. -->
+    <title>Dashboard Adopter - PetCare Adopt</title>
+
+    <!-- Menghubungkan halaman dengan CSS utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!--
+    Class dashboard-page mengatur tampilan umum dashboard.
+    adopter-dashboard-page memberikan gaya khusus dashboard adopter.
+    adopter-only-page menandai halaman yang hanya boleh diakses adopter.
+-->
+<body class="dashboard-page adopter-dashboard-page adopter-only-page">
+
+    <!-- =================================================
+         1. NAVIGASI DASHBOARD ADOPTER
+    ================================================== -->
+    <!-- PENJELASAN: Bagian atas halaman -->
+    <header class="navbar dashboard-navbar">
+        <div class="container nav-content">
+
+            <!-- Logo mengarahkan adopter kembali ke dashboard. -->
+            <a href="dashboard-adopter.html" class="logo">
+                <span>🐾</span> PetCare Adopt
+            </a>
+
+            <!-- Menu navigasi khusus adopter. -->
+            <nav id="menu-navigasi" aria-label="Navigasi dashboard adopter">
+
+                <!-- Halaman dashboard yang sedang aktif. -->
+                <a href="dashboard-adopter.html"
+                   class="active"
+                   aria-current="page">
+                    Dashboard Saya
+                </a>
+
+                <!-- Membuka daftar hewan yang tersedia untuk diadopsi. -->
+                <a href="daftar-hewan-adopter.html">
+                    Pilih Hewan
+                </a>
+
+                <!-- Mengarahkan halaman ke bagian riwayat pengajuan. -->
+                <a href="#riwayat-adopter">
+                    Riwayat Adopsi
+                </a>
+
+                <!-- Tombol logout diproses melalui adopter.js. -->
+                <button type="button"
+                        id="tombol-logout"
+                        class="btn-logout">
+                    Keluar
+                </button>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- =================================================
+         2. KONTEN UTAMA DASHBOARD
+    ================================================== -->
+    <!-- PENJELASAN: Isi utama halaman -->
+    <main class="container dashboard-container">
+
+
+        <!-- =================================================
+             3. SAMBUTAN ADOPTER
+        ================================================== -->
+        <!-- PENJELASAN: Bagian: Dashboard Adopter -->
+        <section class="dashboard-header">
+
+            <!-- Penanda bahwa halaman merupakan area adopter. -->
+            <span class="dashboard-eyebrow">AREA ADOPTER</span>
+
+            <!-- Judul utama dashboard. -->
+            <h1 class="dashboard-title">
+                Dashboard Adopter
+            </h1>
+
+            <!-- Nama pengguna diisi otomatis melalui adopter.js. -->
+            <p>
+                Selamat datang,
+                <strong id="nama-adopter">Pengguna</strong>.
+            </p>
+
+            <!-- Penjelasan singkat fungsi dashboard. -->
+            <p class="dashboard-description">
+                Kelola informasi akun dan pantau perkembangan
+                pengajuan adopsi hewan melalui halaman ini.
+            </p>
+
+            <!-- Tombol untuk memulai pencarian hewan. -->
+            <div class="dashboard-quick-action">
+                <a href="daftar-hewan-adopter.html" class="btn-primary">
+                    🐾 Pilih Hewan untuk Diadopsi
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             4. RINGKASAN STATISTIK PENGAJUAN
+        ================================================== -->
+        <!-- PENJELASAN: Bagian: Total Pengajuan -->
+        <section class="stats-grid" aria-label="Ringkasan pengajuan">
+
+            <!-- Menampilkan jumlah seluruh pengajuan adopter. -->
+            <article class="stat-card">
+                <span class="stat-icon">📋</span>
+                <h3>Total Pengajuan</h3>
+                <p id="jumlah-pengajuan">0</p>
+            </article>
+
+            <!-- Menampilkan jumlah pengajuan yang menunggu. -->
+            <article class="stat-card">
+                <span class="stat-icon">⏳</span>
+                <h3>Menunggu</h3>
+                <p id="jumlah-menunggu">0</p>
+            </article>
+
+            <!-- Menampilkan jumlah pengajuan yang sedang diproses. -->
+            <article class="stat-card">
+                <span class="stat-icon">🔄</span>
+                <h3>Diproses</h3>
+                <p id="jumlah-diproses">0</p>
+            </article>
+
+            <!-- Menampilkan jumlah pengajuan yang diterima. -->
+            <article class="stat-card">
+                <span class="stat-icon">✓</span>
+                <h3>Diterima</h3>
+                <p id="jumlah-diterima">0</p>
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             5. PROFIL PENGGUNA ADOPTER
+             Tampilan dibuat sederhana dan tidak terlalu ramai.
+        ================================================== -->
+        <!-- PENJELASAN: Bagian "profil-adopter": Informasi Akun -->
+        <section class="dashboard-card profile-dashboard-card"
+                 id="profil-adopter">
+
+            <!-- Judul bagian profil. -->
+            <div class="dashboard-card-heading">
+                <div>
+                    <span class="card-eyebrow">PROFIL PENGGUNA</span>
+                    <h2>Informasi Akun</h2>
+                    <p>Informasi akun yang sedang kamu gunakan.</p>
+                </div>
+            </div>
+
+            <!--
+                Bagian identitas utama.
+                Nama dan jenis akun diisi otomatis oleh adopter.js.
+            -->
+            <div class="profile-simple-header">
+
+                <!-- Nama lengkap pengguna. -->
+                <h3 id="info-nama">Pengguna</h3>
+
+                <!-- Jenis akun pengguna, misalnya Adopter. -->
+                <span id="info-role">Adopter</span>
+
+            </div>
+
+            <!--
+                Detail akun menggunakan dua kolom.
+                ID dipertahankan agar tetap sesuai dengan adopter.js.
+            -->
+            <div class="profile-simple-details">
+
+                <!-- Informasi username akun. -->
+                <div class="profile-simple-item">
+                    <span>Username</span>
+                    <strong id="info-username">-</strong>
+                </div>
+
+                <!-- Informasi email akun. -->
+                <div class="profile-simple-item">
+                    <span>Email</span>
+                    <strong id="info-email">-</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             6. RIWAYAT PENGAJUAN ADOPSI
+        ================================================== -->
+        <!-- PENJELASAN: Bagian "riwayat-adopter": Riwayat Pengajuan Adopsi -->
+        <section class="dashboard-card" id="riwayat-adopter">
+
+            <!-- Judul dan penjelasan bagian riwayat. -->
+            <div class="dashboard-card-heading">
+                <div>
+                    <span class="card-eyebrow">AKTIVITAS ADOPSI</span>
+
+                    <h2>Riwayat Pengajuan Adopsi</h2>
+
+                    <p>
+                        Pantau perkembangan pengajuan adopsi yang
+                        pernah kamu kirim.
+                    </p>
+                </div>
+
+                <span class="section-icon">🐾</span>
+            </div>
+
+            <!--
+                Tempat menampilkan pesan ketika riwayat sedang dimuat,
+                berhasil dimuat, atau mengalami kesalahan.
+            -->
+            <div id="pesan-riwayat"
+                 class="form-help"
+                 role="status"
+                 aria-live="polite">
+                Memuat riwayat pengajuan...
+            </div>
+
+            <!-- Kartu riwayat akan dibuat secara otomatis oleh adopter.js. -->
+            <div id="riwayat-pengajuan"></div>
+
+            <!-- Tombol untuk kembali mencari hewan lain. -->
+            <div class="dashboard-history-action">
+                <a href="daftar-hewan-adopter.html" class="btn-secondary">
+                    Cari Hewan Lain
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================================
+         7. JAVASCRIPT
+    ================================================== -->
+
+    <!-- Memuat konfigurasi API, token, dan fungsi autentikasi. -->
+    <script src="js/config.js"></script>
+
+    <!--
+        Memuat fungsi khusus adopter:
+        - Menampilkan informasi profil.
+        - Menghitung statistik pengajuan.
+        - Menampilkan riwayat adopsi.
+        - Mengatur tombol logout.
+    -->
+    <!-- PENJELASAN: Memuat JavaScript js/adopter.js -->
+    <script src="js/adopter.js"></script>
+
+</body>
+</html>

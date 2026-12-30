@@ -1,0 +1,5 @@
+Options -Indexes
+# Blokir file rahasia dan file internal agar tidak bisa diunduh lewat browser.
+<FilesMatch "^(\.env.*|\.gitignore|composer\.(json|lock)|.*\.sql)$">
+    Require all denied
+</FilesMatch>

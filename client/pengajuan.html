@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur karakter agar mendukung teks bahasa Indonesia. -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan menyesuaikan ukuran layar HP, tablet, dan komputer. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pengajuan Adopsi - PetCare Adopt</title>
+
+    <!-- Menghubungkan halaman dengan CSS utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="adopter-only-page">
+
+    <!-- Navigasi khusus adopter, tanpa menu beranda publik. -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <!-- Logo mengarahkan adopter kembali ke dashboard. -->
+            <a href="dashboard-adopter.html" class="logo">
+                PetCare Adopt
+            </a>
+
+            <!-- PENJELASAN: Menu navigasi -->
+            <nav id="menu-navigasi">
+                <a href="dashboard-adopter.html">Dashboard</a>
+                <a href="daftar-hewan-adopter.html">Pilih Hewan</a>
+                <a href="dashboard-adopter.html">Riwayat Adopsi</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Konten utama halaman pengajuan adopsi. -->
+    <main class="container">
+
+        <!-- PENJELASAN: Bagian: Formulir Pengajuan Adopsi -->
+        <section class="form-container">
+
+            <h1>Formulir Pengajuan Adopsi</h1>
+
+            <p>
+                Lengkapi informasi berikut dengan benar untuk mengajukan
+                adopsi hewan melalui PetCare Adopt.
+            </p>
+
+            <!-- Informasi hewan ditampilkan setelah data berhasil diambil dari API. -->
+            <div id="informasi-hewan" class="dashboard-card">
+                Memuat informasi hewan...
+            </div>
+
+            <!-- Tempat menampilkan pesan berhasil, peringatan, atau kesalahan. -->
+            <div id="pesan-pengajuan" role="status" aria-live="polite"></div>
+
+            <!-- Formulir akan mengirimkan data ke REST API. -->
+            <form id="form-pengajuan">
+
+                <!-- ID hewan disimpan untuk memastikan pengajuan terkait hewan yang benar. -->
+                <input type="hidden" id="hewan_id" name="hewan_id">
+
+                <h2>Alamat Calon Adopter</h2>
+
+                <!-- Pilihan provinsi diambil melalui endpoint wilayah backend. -->
+                <div class="form-group">
+                    <label for="provinsi">Provinsi</label>
+
+                    <select
+                        class="form-control"
+                        id="provinsi"
+                        name="provinsi"
+                        required
+                        disabled
+                    >
+                        <option value="">Memuat provinsi...</option>
+                    </select>
+                </div>
+
+                <!-- Pilihan kabupaten/kota mengikuti provinsi yang dipilih. -->
+                <div class="form-group">
+                    <label for="kabupaten">Kabupaten/Kota</label>
+
+                    <select
+                        class="form-control"
+                        id="kabupaten"
+                        name="kabupaten"
+                        required
+                        disabled
+                    >
+                        <option value="">Pilih provinsi terlebih dahulu</option>
+                    </select>
+                </div>
+
+                <!-- Kecamatan mengikuti kabupaten/kota yang dipilih. -->
+                <div class="form-group">
+                    <label for="kecamatan">Kecamatan</label>
+                    <select
+                        class="form-control"
+                        id="kecamatan"
+                        name="kecamatan"
+                        required
+                        disabled
+                    >
+                        <option value="">Pilih kabupaten/kota terlebih dahulu</option>
+                    </select>
+                </div>
+
+                <!-- Desa/kelurahan mengikuti kecamatan yang dipilih. -->
+                <div class="form-group">
+                    <label for="desa">Desa/Kelurahan</label>
+                    <select
+                        class="form-control"
+                        id="desa"
+                        name="desa"
+                        required
+                        disabled
+                    >
+                        <option value="">Pilih kecamatan terlebih dahulu</option>
+                    </select>
+                </div>
+                <!-- Alamat rinci diisi langsung oleh calon adopter. -->
+                <div class="form-group">
+                    <label for="alamat-detail">Alamat Lengkap</label>
+
+                    <textarea
+                        class="form-control"
+                        id="alamat-detail"
+                        name="alamat_detail"
+                        rows="4"
+                        minlength="5"
+                        maxlength="1000"
+                        placeholder="Masukkan nama jalan, nomor rumah, RT/RW, kelurahan, dan kecamatan."
+                        required
+                    ></textarea>
+                </div>
+
+                <h2>Alasan Adopsi</h2>
+
+                <!-- Adopter menjelaskan alasan dan kesiapan merawat hewan. -->
+                <div class="form-group">
+                    <label for="alasan">Alasan Mengadopsi</label>
+
+                    <textarea
+                        class="form-control"
+                        id="alasan"
+                        name="alasan"
+                        rows="5"
+                        minlength="10"
+                        maxlength="2000"
+                        placeholder="Jelaskan alasan dan kesiapan kamu dalam merawat hewan."
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Tombol baru aktif setelah data hewan dan provinsi siap. -->
+                <button
+                    type="submit"
+                    id="tombol-pengajuan"
+                    class="btn-primary"
+                    disabled
+                >
+                    Kirim Pengajuan
+                </button>
+
+                <!-- Kembali ke halaman daftar hewan khusus adopter. -->
+                <a href="daftar-hewan-adopter.html" class="btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Memuat konfigurasi API, autentikasi, dan fungsi bantuan. -->
+    <script src="js/config.js"></script>
+
+    <!-- Memuat logika pengajuan adopsi. -->
+    <script src="js/pengajuan.js"></script>
+
+</body>
+</html>

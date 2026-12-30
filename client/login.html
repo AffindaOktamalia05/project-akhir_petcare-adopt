@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter agar mendukung tulisan bahasa Indonesia. -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan responsif untuk HP, tablet, dan komputer. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - PetCare Adopt</title>
+
+    <!-- Menghubungkan halaman login dengan CSS utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Pembungkus utama panel informasi dan formulir login. -->
+    <main class="auth-wrapper">
+
+        <!-- =================================================
+             1. PANEL KIRI: INFORMASI APLIKASI
+        ================================================== -->
+
+        <!-- PENJELASAN: Bagian: Temukan Sahabat Terbaikmu. -->
+        <section class="auth-visual">
+
+            <!-- Logo mengarahkan pengguna kembali ke beranda. -->
+            <a href="index.html" class="auth-brand">
+                <span class="auth-brand-icon">🐾</span>
+                <span>PetCare Adopt</span>
+            </a>
+
+            <!-- Konten informasi panel kiri. -->
+            <div class="auth-visual-content">
+
+                <span class="auth-eyebrow">
+                    SELAMAT DATANG KEMBALI
+                </span>
+
+                <h1>Temukan Sahabat Terbaikmu.</h1>
+
+                <p>
+                    Masuk ke akun PetCare Adopt untuk melihat informasi
+                    hewan, mengajukan adopsi, dan memantau proses adopsimu.
+                </p>
+
+                <!-- Dekorasi hewan. -->
+                <div class="auth-decoration"
+                     aria-label="Hewan yang dapat diadopsi">
+
+                    <span>🐶</span>
+                    <span>🐱</span>
+                    <span>🐰</span>
+                    <span>🐹</span>
+                    <span>🐦</span>
+                    <span>🐢</span>
+                    <span>🐠</span>
+                    <span>🐾</span>
+
+                </div>
+
+                <p class="auth-visual-footer">
+                    Setiap hewan berhak mendapatkan rumah yang penuh kasih.
+                </p>
+
+            </div>
+            <!-- Penutup auth-visual-content yang sebelumnya terlewat. -->
+
+        </section>
+
+
+        <!-- =================================================
+             2. PANEL KANAN: FORMULIR LOGIN
+        ================================================== -->
+
+        <!-- PENJELASAN: Bagian: Masuk ke Akun -->
+        <section class="auth-form-section">
+
+            <div class="auth-card">
+
+                <!-- Tautan kembali ke halaman utama. -->
+                <a href="index.html" class="auth-back">
+                    ← Kembali ke Beranda
+                </a>
+
+                <div class="auth-heading">
+
+                    <span class="auth-small-icon">🐾</span>
+
+                    <h2>Masuk ke Akun</h2>
+
+                    <p>
+                        Silakan masukkan informasi akun Anda.
+                    </p>
+
+                </div>
+
+                <!-- Tempat menampilkan pesan login berhasil atau gagal. -->
+                <div id="pesan-login" aria-live="polite"></div>
+
+                <!-- Formulir login yang diproses oleh auth.js. -->
+                <form id="form-login">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username atau Email
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-control"
+                            placeholder="Masukkan username atau email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                        id="tombol-login"
+                    >
+                        Masuk Sekarang
+                    </button>
+
+                </form>
+
+                <!-- Tautan menuju halaman registrasi. -->
+                <div class="auth-divider">
+                    <span>Belum memiliki akun?</span>
+                </div>
+
+                <a href="register.html" class="auth-register-link">
+                    Daftar Akun Baru
+                </a>
+
+                <p class="auth-terms">
+                    Dengan masuk, Anda dapat menggunakan layanan
+                    PetCare Adopt sesuai dengan ketentuan yang berlaku.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Memuat konfigurasi API dan autentikasi. -->
+    <script src="js/config.js"></script>
+
+    <!-- Menjalankan proses login dan registrasi. -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

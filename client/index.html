@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur karakter dan tampilan responsif. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PetCare Adopt - Temukan Sahabat Terbaikmu</title>
+
+    <!-- Menghubungkan stylesheet utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- Menandai halaman beranda agar CSS navigasi HP hanya berlaku di halaman ini. -->
+<body class="beranda-page">
+
+    <!-- Navigasi utama yang menyesuaikan status login pengguna. -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">PetCare Adopt</a>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="tombol-menu"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <!-- PENJELASAN: Menu navigasi -->
+            <nav id="menu-navigasi">
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#daftar-hewan">Cari Hewan</a>
+                <a href="#galeri-dog-ceo">Galeri Hewan</a>
+
+                <!-- Tombol ini diatur berdasarkan role melalui JavaScript. -->
+                <span id="navigasi-pengguna"></span>
+
+                <a href="login.html" id="nav-login" class="btn-login">
+                    Login
+                </a>
+
+                <a href="register.html" id="nav-register" class="btn-primary">
+                    Daftar
+                </a>
+
+                <button
+                    type="button"
+                    id="nav-logout"
+                    class="btn-secondary"
+                    hidden
+                >
+                    Keluar
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PENJELASAN: Isi utama halaman -->
+    <main>
+
+        <!-- Bagian utama atau hero website. -->
+        <section class="hero" id="beranda">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="tagline">Sahabat Baru Menanti Kamu</span>
+
+                    <h1>
+                        Temukan Sahabat Terbaik dan Berikan Rumah Penuh Kasih
+                    </h1>
+
+                    <p>
+                        PetCare Adopt membantu mempertemukan hewan yang membutuhkan
+                        rumah dengan orang-orang yang siap memberikan kasih sayang
+                        dan perawatan.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#daftar-hewan" class="btn-primary">
+                            Temukan Hewan
+                        </a>
+
+                        <a href="#tentang" class="btn-outline">
+                            Pelajari Lebih Lanjut
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi utama hewan pada halaman beranda. -->
+<div class="pet-illustration">
+
+    <!-- Gambar gabungan hewan yang dapat diadopsi. -->
+    <img
+        src="img/hewan-adopsi.png"
+        alt="Kumpulan hewan adopsi berupa anjing, kucing, kelinci, hamster, dan burung"
+        class="hero-pet-image"
+    >
+
+    <!-- Keterangan singkat di bawah ilustrasi. -->
+    <div class="pet-illustration-note">
+        <span>🐾</span>
+        <p>Setiap hewan berhak mendapatkan rumah penuh kasih.</p>
+    </div>
+
+</div>
+
+            </div>
+        </section>
+
+        <!-- Penjelasan singkat tujuan website. -->
+        <section class="container" id="tentang">
+            <div class="section-heading">
+                <span class="tagline">Tentang Kami</span>
+                <h2>Adopsi, Bukan Sekadar Memelihara</h2>
+
+                <p>
+                    PetCare Adopt merupakan platform informasi dan pengajuan adopsi
+                    hewan yang membantu calon adopter menemukan hewan yang sesuai.
+                    Proses pengajuan dapat dipantau melalui akun masing-masing.
+                </p>
+            </div>
+
+            <div class="process-grid">
+                <!-- PENJELASAN: Kartu informasi -->
+                <article class="process-card">
+                    <h3>01. Pilih Hewan</h3>
+                    <p>
+                        Cari dan lihat informasi hewan yang tersedia untuk diadopsi.
+                    </p>
+                </article>
+
+                <!-- PENJELASAN: Kartu informasi -->
+                <article class="process-card">
+                    <h3>02. Ajukan Adopsi</h3>
+                    <p>
+                        Isi formulir pengajuan dengan data dan alasan adopsi.
+                    </p>
+                </article>
+
+                <!-- PENJELASAN: Kartu informasi -->
+                <article class="process-card">
+                    <h3>03. Pantau Status</h3>
+                    <p>
+                        Lihat perkembangan pengajuan melalui dashboard adopter.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bagian daftar hewan dari database. -->
+        <section class="animals" id="daftar-hewan">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="tagline">Teman Baru</span>
+                    <h2>Hewan yang Membutuhkan Rumah</h2>
+                    <p>
+                        Temukan hewan yang tersedia dan pilih sahabat yang ingin
+                        kamu adopsi.
+                    </p>
+                </div>
+
+                <!-- Kolom pencarian hewan. -->
+                <div class="animal-toolbar">
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="cari-hewan"
+                            class="form-control"
+                            placeholder="Cari nama, jenis, atau ras hewan..."
+                            aria-label="Cari hewan"
+                        >
+                    </div>
+
+                    <!-- Filter status hewan. -->
+                    <select
+                        id="filter-hewan"
+                        class="form-control"
+                        aria-label="Filter hewan"
+                    >
+                        <option value="tersedia">Hewan tersedia</option>
+                        <option value="semua" selected>Semua hewan</option>
+                    </select>
+                </div>
+
+                <!-- Pesan loading, kosong, atau error. -->
+                <div id="pesan-daftar-hewan" class="loading-message">
+                    Memuat daftar hewan...
+                </div>
+
+                <!-- Kartu hewan dibuat melalui hewan.js. -->
+                <div id="daftar-hewan-container" class="animal-grid"></div>
+
+            </div>
+        </section>
+
+
+<!-- GALERI JENIS HEWAN -->
+<section class="galeri-hewan" id="galeri-dog-ceo">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="tagline">GALERI SAHABAT</span>
+            <h2>Kenali Berbagai Jenis Hewan</h2>
+            <p>
+                Beragam hewan lucu dan menggemaskan siap menjadi
+                sahabat baru dalam keluarga Anda.
+            </p>
+        </div>
+
+        <div class="galeri-grid">
+
+            <!-- Galeri anjing -->
+            <article class="galeri-card">
+                <img src="img/anjing.jpg" alt="Anjing">
+                <div class="galeri-info">
+                    <h3>Anjing</h3>
+                    <p>Sahabat setia yang aktif, ceria, dan penuh kasih.</p>
+                </div>
+            </article>
+
+            <!-- Galeri kucing -->
+            <article class="galeri-card">
+                <img src="img/kucing.jpg" alt="Kucing">
+                <div class="galeri-info">
+                    <h3>Kucing</h3>
+                    <p>Hewan menggemaskan yang mandiri dan penyayang.</p>
+                </div>
+            </article>
+
+            <!-- Galeri kelinci -->
+            <article class="galeri-card">
+                <img src="img/kelinci.jpg" alt="Kelinci">
+                <div class="galeri-info">
+                    <h3>Kelinci</h3>
+                    <p>Hewan mungil yang lembut dan menggemaskan.</p>
+                </div>
+            </article>
+
+            <!-- Galeri hamster -->
+            <article class="galeri-card">
+                <img src="img/hamster.jpg" alt="Hamster">
+                <div class="galeri-info">
+                    <h3>Hamster</h3>
+                    <p>Hewan kecil yang aktif dan lucu.</p>
+                </div>
+            </article>
+
+            <!-- Galeri burung -->
+            <article class="galeri-card">
+                <img src="img/burung.jpg" alt="Burung">
+                <div class="galeri-info">
+                    <h3>Burung</h3>
+                    <p>Hewan cantik dengan suara dan warna menarik.</p>
+                </div>
+            </article>
+
+            <!-- Galeri kura-kura -->
+            <article class="galeri-card">
+                <img src="img/kura-kura.jpg" alt="Kura-kura">
+                <div class="galeri-info">
+                    <h3>Kura-kura</h3>
+                    <p>Hewan unik yang tenang dan menarik.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+        <!-- Ajakan untuk menggunakan website. -->
+        <section class="cta-section">
+            <div class="container cta-content">
+                <h2>Berikan Kesempatan Kedua untuk Mereka</h2>
+
+                <p>
+                    Setiap hewan berhak mendapatkan tempat tinggal yang aman
+                    dan keluarga yang menyayanginya.
+                </p>
+
+                <a href="#daftar-hewan" class="btn-light">
+                    Mulai Adopsi
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer website. -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <h3>PetCare Adopt</h3>
+                <p>
+                    Platform informasi dan pengajuan adopsi hewan.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#daftar-hewan">Cari Hewan</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 PetCare Adopt. Semua hak dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan konfigurasi API dan file JavaScript. -->
+    <script src="js/config.js"></script>
+    <!-- PENJELASAN: Memuat JavaScript js/hewan.js -->
+    <script src="js/hewan.js"></script>
+    <!-- PENJELASAN: Memuat JavaScript js/beranda.js -->
+    <script src="js/beranda.js"></script>
+
+</body>
+</html>

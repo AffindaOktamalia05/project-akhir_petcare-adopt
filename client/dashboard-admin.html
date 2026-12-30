@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin - PetCare Adopt</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- NAVBAR ADMIN -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                PetCare Adopt
+            </a>
+
+            <!-- PENJELASAN: Menu navigasi -->
+            <nav id="menu-navigasi" aria-label="Navigasi admin">
+
+                <a href="#kelola-hewan">Data Hewan</a>
+
+                <!-- Menu Kelola Kategori dikembalikan. -->
+                <a href="#kelola-kategori">Kelola Kategori</a>
+
+                <a href="#kelola-pengguna">Pengguna</a>
+
+                <a href="#kelola-pengajuan">Pengajuan</a>
+
+                <a href="log-admin.html" id="menu-log">Log API</a>
+
+                <button
+                    type="button"
+                    id="tombol-logout"
+                    class="btn-secondary">
+                    Keluar
+                </button>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- KONTEN UTAMA DASHBOARD -->
+    <main class="container dashboard-container">
+
+        <!-- Sambutan admin -->
+        <section class="dashboard-header">
+
+            <span class="tagline">ADMINISTRATION PANEL</span>
+
+            <h1 class="dashboard-title">
+                Dashboard Pengelola
+            </h1>
+
+            <p>
+                Selamat datang,
+                <strong id="nama-admin">Admin</strong>.
+            </p>
+
+            <p
+                id="status-dashboard"
+                class="form-help"
+                aria-live="polite">
+                Memuat informasi dashboard...
+            </p>
+
+        </section>
+
+
+        <!-- STATISTIK DASHBOARD -->
+        <section class="stats-grid" aria-label="Statistik dashboard">
+
+            <!-- PENJELASAN: Kartu informasi -->
+            <article class="stat-card">
+                <h3>Total Hewan</h3>
+                <p id="total-hewan">0</p>
+            </article>
+
+            <!-- Statistik kategori dikembalikan. -->
+            <article class="stat-card">
+                <h3>Total Kategori</h3>
+                <p id="total-kategori">0</p>
+            </article>
+
+            <!-- PENJELASAN: Kartu informasi -->
+            <article class="stat-card">
+                <h3>Total Pengguna</h3>
+                <p id="total-pengguna">0</p>
+            </article>
+
+            <!-- PENJELASAN: Kartu informasi -->
+            <article class="stat-card">
+                <h3>Total Pengajuan</h3>
+                <p id="total-pengajuan">0</p>
+            </article>
+
+        </section>
+
+
+        <!-- KELOLA DATA HEWAN -->
+        <section
+            id="kelola-hewan"
+            class="dashboard-card">
+
+            <h2>Kelola Data Hewan</h2>
+
+            <p>
+                Tambah, ubah, hapus, dan unggah foto hewan
+                yang tersedia untuk diadopsi.
+            </p>
+
+            <div id="form-hewan-container"></div>
+
+            <div
+                id="tabel-hewan-container"
+                class="table-container">
+                Memuat data hewan...
+            </div>
+
+        </section>
+
+
+        <!-- KELOLA KATEGORI -->
+        <section
+            id="kelola-kategori"
+            class="dashboard-card">
+
+            <h2>Kelola Kategori</h2>
+
+            <p>
+                Tambahkan, ubah, dan hapus kategori
+                hewan sesuai kebutuhan.
+            </p>
+
+            <!-- Form kategori dibuat oleh admin.js. -->
+            <div id="form-kategori-container"></div>
+
+            <!-- Tabel kategori ditampilkan oleh admin.js. -->
+            <div
+                id="tabel-kategori-container"
+                class="table-container">
+                Memuat data kategori...
+            </div>
+
+        </section>
+
+
+        <!-- KELOLA PENGGUNA -->
+        <section
+            id="kelola-pengguna"
+            class="dashboard-card">
+
+            <h2>Kelola Pengguna</h2>
+
+            <p>
+                Lihat akun pengguna dan atur hak akses
+                berdasarkan peran masing-masing.
+            </p>
+
+            <div
+                id="tabel-pengguna-container"
+                class="table-container">
+                Memuat pengguna...
+            </div>
+
+        </section>
+
+
+        <!-- KELOLA PENGAJUAN ADOPSI -->
+        <section
+            id="kelola-pengajuan"
+            class="dashboard-card">
+
+            <h2>Kelola Pengajuan Adopsi</h2>
+
+            <p>
+                Periksa permohonan adopsi, ubah status
+                pengajuan, dan berikan catatan keputusan.
+            </p>
+
+            <div
+                id="tabel-pengajuan-container"
+                class="table-container">
+                Memuat pengajuan...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <!-- PENJELASAN: Memuat JavaScript js/admin.js -->
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur karakter agar mendukung tulisan bahasa Indonesia. -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat halaman responsif pada berbagai ukuran perangkat. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Menentukan judul halaman registrasi pada tab browser. -->
+    <title>Daftar Akun - PetCare Adopt</title>
+
+    <!-- Menghubungkan halaman registrasi dengan CSS utama. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Pembungkus utama halaman registrasi. -->
+    <main class="auth-wrapper">
+
+        <!-- PANEL KIRI: Informasi dan ajakan untuk bergabung. -->
+        <section class="auth-visual auth-visual-register">
+
+            <!-- Logo sekaligus tautan kembali ke beranda. -->
+            <a href="index.html" class="auth-brand">
+                <span class="auth-brand-icon">🐾</span>
+                <span>PetCare Adopt</span>
+            </a>
+
+            <!-- Pembungkus seluruh informasi panel kiri. -->
+            <div class="auth-visual-content">
+
+                <!-- Keterangan kecil sebelum judul. -->
+                <span class="auth-eyebrow">MULAI PERJALANANMU</span>
+
+                <!-- Judul utama halaman registrasi. -->
+                <h1>Berikan Mereka Kesempatan Kedua.</h1>
+
+                <!-- Penjelasan tujuan pendaftaran akun. -->
+                <p>
+                    Bergabunglah dengan PetCare Adopt dan temukan
+                    teman baru yang membutuhkan rumah serta kasih sayang.
+                </p>
+
+                <!-- Dekorasi hewan yang tersedia untuk diadopsi. -->
+                <div class="auth-decoration" aria-label="Hewan yang dapat diadopsi">
+                    <span>🐶</span>
+                    <span>🐱</span>
+                    <span>🐰</span>
+                    <span>🐹</span>
+                    <span>🐦</span>
+                    <span>🐢</span>
+                    <span>🐠</span>
+                    <span>🐾</span>
+                </div>
+
+                <!-- Kalimat penutup panel informasi. -->
+                <p class="auth-visual-footer">
+                    Adopsi bukan hanya tentang memiliki, tetapi juga merawat.
+                </p>
+
+            </div>
+            <!-- Penutup auth-visual-content agar struktur HTML tidak berantakan. -->
+
+        </section>
+
+        <!-- PANEL KANAN: Formulir pembuatan akun baru. -->
+        <section class="auth-form-section">
+
+            <!-- Membatasi lebar formulir agar tampilan tetap proporsional. -->
+            <div class="auth-card auth-card-register">
+
+                <!-- Tautan kembali ke halaman beranda. -->
+                <a href="index.html" class="auth-back">
+                    ← Kembali ke Beranda
+                </a>
+
+                <!-- Judul dan keterangan halaman registrasi. -->
+                <div class="auth-heading">
+
+                    <!-- Ikon dekoratif halaman pendaftaran. -->
+                    <span class="auth-small-icon">💚</span>
+
+                    <h2>Buat Akun Baru</h2>
+
+                    <p>Lengkapi informasi berikut untuk mendaftar.</p>
+                </div>
+
+                <!-- Tempat menampilkan pesan keberhasilan atau kesalahan registrasi. -->
+                <div id="pesan-register" aria-live="polite"></div>
+
+                <!-- Formulir pendaftaran yang diproses oleh auth.js. -->
+                <form id="form-register">
+
+                    <!-- Input nama lengkap pengguna. -->
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            class="form-control"
+                            placeholder="Masukkan nama lengkap"
+                            autocomplete="name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+
+                    <!-- Input username yang digunakan saat login. -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-control"
+                            placeholder="Gunakan 3–30 karakter huruf atau angka"
+                            autocomplete="username"
+                            required
+                            minlength="3"
+                            maxlength="30"
+                            pattern="[A-Za-z0-9]+"
+                        >
+
+                        <!-- Petunjuk aturan pembuatan username. -->
+                        <small class="auth-input-help">
+                            Username hanya boleh menggunakan huruf dan angka.
+                        </small>
+                    </div>
+
+                    <!-- Input alamat email pengguna. -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="contoh@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <!-- Input password untuk keamanan akun pengguna. -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Minimal 8 karakter"
+                            autocomplete="new-password"
+                            required
+                            minlength="8"
+                        >
+                    </div>
+
+                    <!-- Tombol untuk mengirim data registrasi ke server. -->
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                        id="tombol-register"
+                    >
+                        Daftar Sekarang
+                    </button>
+
+                </form>
+
+                <!-- Pemisah antara formulir dan tautan login. -->
+                <div class="auth-divider">
+                    <span>Sudah memiliki akun?</span>
+                </div>
+
+                <!-- Mengarahkan pengguna yang sudah terdaftar ke halaman login. -->
+                <a href="login.html" class="auth-register-link">
+                    Masuk ke Akun
+                </a>
+
+                <!-- Informasi tambahan setelah proses pendaftaran. -->
+                <p class="auth-terms">
+                    Setelah pendaftaran berhasil, silakan masuk
+                    menggunakan akun yang telah dibuat.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Memuat konfigurasi alamat API dan fungsi permintaan server. -->
+    <script src="js/config.js"></script>
+
+    <!-- Memuat validasi dan proses pendaftaran akun. -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

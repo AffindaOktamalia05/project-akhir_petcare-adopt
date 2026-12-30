@@ -1,0 +1,5 @@
+.env
+/vendor/
+/server/storage/cache/*
+!/server/storage/cache/.gitkeep
+*.log
