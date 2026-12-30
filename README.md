@@ -1,3 +1,5 @@
+Clone dengan perintah: `git clone https://github.com/AffindaOktamalia05/project-akhir_petcare-adopt.git petcare-adopt`
+
 # PETCARE ADOPT: REST API & Web Client
 
 Proyek akhir sistem informasi adopsi hewan. PHP Native, MySQL/MariaDB, PDO, JWT, cURL, dan client HTML/CSS/JavaScript.

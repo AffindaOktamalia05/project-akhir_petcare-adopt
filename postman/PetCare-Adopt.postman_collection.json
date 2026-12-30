@@ -6,7 +6,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost/proyek-akhir-23670018/server/index.php"
+      "value": "http://localhost/petcare-adopt/server/index.php"
     },
     {
       "key": "token",
